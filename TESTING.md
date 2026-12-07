@@ -39,3 +39,9 @@
 7. For the reset safety check, start another short run and press the board's Reset button. The UI should detect the missing heartbeat within about five seconds, stop progress, and show `裝置中斷；QC FAIL`. It must not report PASS.
 
 The beta has been built for Windows x64. The physical-board test above should be repeated on each target board. Temperature is an internal estimate; voltage sensing, external GPIO continuity, connector mechanics, and LED optical output are outside the software's automatic checks.
+
+## GitHub Desktop push verification
+
+- Client: GitHub Desktop 3.7.2 on Windows x64.
+- Target: `main` on `liamshi-svg/rp2040-zero-qc`.
+- This test record is committed and pushed from GitHub Desktop; the push passes when this commit SHA appears on the remote `main` branch.
