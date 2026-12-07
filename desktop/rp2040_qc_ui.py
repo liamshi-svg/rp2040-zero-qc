@@ -21,6 +21,7 @@ except ImportError as exc:
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOARD_SCRIPT = os.path.join(HERE, "rp2040_qc_burnin.py")
 DEVICE_RECORD_TIMEOUT_S = 5.0
+APP_VERSION = "0.1.0-beta.1"
 
 
 class MicroPythonLink:
@@ -266,7 +267,7 @@ class DeviceWorker(threading.Thread):
 class QCApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("RP2040-Zero QC / Burn-in Monitor")
+        self.title("RP2040-Zero QC / Burn-in Monitor v{}".format(APP_VERSION))
         self.geometry("980x720")
         self.minsize(860, 620)
         self.configure(bg="#f3f6fa")
