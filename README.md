@@ -4,6 +4,8 @@ Traditional Chinese desktop QC tool for a Waveshare RP2040-Zero running MicroPyt
 
 本專案提供 Windows 桌面 QC 介面與 RP2040-Zero MicroPython 燒機程式。程式會讀取裝置資訊、執行定時運算與 RAM 檢查、驗證一次 Flash 暫存檔，並向板載 WS2812 RGB LED 傳送顏色命令。
 
+Current beta: **v0.1.0-beta.1**. Download `RP2040-Zero-QC.exe` from the [GitHub Releases page](https://github.com/liamshi-svg/rp2040-zero-qc/releases). The Windows x64 executable includes Python, Tkinter, and pyserial; the target PC does not need Python or Thonny installed.
+
 ## Features
 
 - Detects serial ports and lets the operator select the board.
@@ -69,7 +71,20 @@ The host UI uploads `desktop/rp2040_qc_burnin.py` into the board's RAM through M
 desktop/                 Host UI and board-side burn-in script
 examples/led_cycle.py    Standalone MicroPython RGB LED example
 requirements.txt         Host Python dependency
+requirements-build.txt   Windows executable builder dependency
+scripts/build_windows.ps1 Reproducible Windows x64 build script
+TESTING.md               Beta test record and test instructions
 ```
+
+## Build the Windows executable
+
+On Windows, install Python 3.14 x64 or use Thonny's bundled Python, then run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\build_windows.ps1
+```
+
+The script creates a local `.venv`, installs the pinned PyInstaller builder, and writes `build\dist\RP2040-Zero-QC.exe`. See [TESTING.md](TESTING.md) for beta results and a hardware smoke-test checklist.
 
 ## License
 
