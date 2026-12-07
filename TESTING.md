@@ -25,7 +25,7 @@
 
 - File: `RP2040-Zero-QC.exe` (Windows x64, one-file build)
 - Size: 13,921,172 bytes
-- SHA-256: see the release asset metadata/checksum published alongside the executable.
+- SHA-256: 57736B26E3C7E6BAAE3FBA73907CB57401F706547A7EB29D9C2A502966512163
 - Build command: `powershell -ExecutionPolicy Bypass -File .\scripts\build_windows.ps1`
 
 ## Hardware smoke test for a downloaded executable
